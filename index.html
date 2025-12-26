@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Clinic - Book Appointment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-pattern {
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .schedule-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .schedule-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <nav class="bg-white shadow-sm fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                            <i class="fa-solid fa-heart-pulse text-xl"></i>
+                        </div>
+                        <span class="font-bold text-2xl tracking-tight text-blue-900">MediCare</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Home</a>
+                    <a href="#doctors" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Our Team</a>
+                    <a href="#schedule" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Schedule</a>
+                    <a href="#services" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Services</a>
+                    <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg shadow-blue-500/30">
+                        Book Appointment
+                    </button>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-slate-600 hover:text-blue-600 p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-md">Home</a>
+                <a href="#doctors" class="block px-3 py-2 text-base font-medium text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-md">Our Team</a>
+                <a href="#schedule" class="block px-3 py-2 text-base font-medium text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-md">Schedule</a>
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-md">Services</a>
+                <button onclick="openModal()" class="w-full mt-4 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-32 pb-20 hero-pattern min-h-[90vh] flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-fade-in-up">
+                    <div class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-sm font-semibold">
+                        <span class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
+                        Accepting New Patients
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold text-slate-900 leading-tight">
+                        Compassionate Care <br>
+                        <span class="text-blue-600">You Can Trust</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 md:max-w-lg leading-relaxed">
+                        Expert medical professionals dedicated to your health. Experience modern healthcare with a personal touch at MediCare Clinic.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold shadow-xl shadow-blue-500/20 transition-all transform hover:-translate-y-1">
+                            Book an Appointment
+                        </button>
+                        <a href="#doctors" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-8 py-4 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
+                            Find a Doctor <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-8 pt-4">
+                        <div>
+                            <p class="text-3xl font-bold text-slate-900">15+</p>
+                            <p class="text-slate-500 text-sm">Specialists</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-slate-900">10k+</p>
+                            <p class="text-slate-500 text-sm">Patients</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-slate-900">4.9</p>
+                            <p class="text-slate-500 text-sm">Rating</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-blue-200 rounded-full opacity-30 blur-3xl animate-pulse"></div>
+                    <img src="https://images.unsplash.com/photo-1638202993631-03750823234b?auto=format&fit=crop&q=80&w=1200" alt="Medical Team" class="relative rounded-3xl shadow-2xl object-cover h-[500px] w-full">
+                    
+                    <div class="absolute bottom-8 -left-8 bg-white p-4 rounded-2xl shadow-xl hidden md:flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                        <div class="bg-green-100 p-3 rounded-full text-green-600">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-semibold uppercase">Emergency</p>
+                            <p class="text-slate-900 font-bold">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 font-semibold tracking-wider uppercase text-sm">Our Services</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2">Comprehensive Healthcare</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-slate-50 p-8 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-blue-100 group">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">General Practice</h3>
+                    <p class="text-slate-500 leading-relaxed">Routine check-ups, preventative care, and general health consultations.</p>
+                </div>
+                
+                <div class="bg-slate-50 p-8 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-blue-100 group">
+                    <div class="w-14 h-14 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Cardiology</h3>
+                    <p class="text-slate-500 leading-relaxed">Advanced heart care including EKGs, stress tests, and ongoing monitoring.</p>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-blue-100 group">
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-tooth"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Dental Care</h3>
+                    <p class="text-slate-500 leading-relaxed">Comprehensive dental services including cleaning, surgery, and cosmetics.</p>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-blue-100 group">
+                    <div class="w-14 h-14 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-baby"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Pediatrics</h3>
+                    <p class="text-slate-500 leading-relaxed">Specialized care for infants, children, and adolescents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <span class="text-blue-600 font-semibold tracking-wider uppercase text-sm">Our Team</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2">Meet Our Specialists</h2>
+                </div>
+                <a href="#schedule" class="text-blue-600 font-semibold hover:text-blue-700 flex items-center gap-2">
+                    View Availability <i class="fa-solid fa-arrow-down"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=400&h=400" alt="Dr. Sarah Wilson" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                            <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">Cardiologist</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900">Dr. Sarah Wilson</h3>
+                        <p class="text-slate-500 text-sm mb-4">MBBS, MD (Cardiology)</p>
+                        <p class="text-slate-600 text-sm mb-6 line-clamp-2">Expert in cardiovascular systems with 10+ years of experience in managing heart health.</p>
+                        <div class="flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <button onclick="openModal('Dr. Sarah Wilson')" class="text-blue-600 text-sm font-semibold hover:text-blue-800">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=400&h=400" alt="Dr. James Chen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                            <span class="bg-teal-600 text-white text-xs font-bold px-3 py-1 rounded-full">General Practitioner</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900">Dr. James Chen</h3>
+                        <p class="text-slate-500 text-sm mb-4">MD, PhD (Internal Medicine)</p>
+                        <p class="text-slate-600 text-sm mb-6 line-clamp-2">Specializes in preventative care and chronic disease management for adults.</p>
+                        <div class="flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <button onclick="openModal('Dr. James Chen')" class="text-blue-600 text-sm font-semibold hover:text-blue-800">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400&h=400" alt="Dr. Emily Roberts" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                            <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">Pediatrician</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900">Dr. Emily Roberts</h3>
+                        <p class="text-slate-500 text-sm mb-4">MD (Pediatrics)</p>
+                        <p class="text-slate-600 text-sm mb-6 line-clamp-2">Dedicated to the health and well-being of children from infancy through adolescence.</p>
+                        <div class="flex items-center justify-between border-t border-slate-100 pt-4">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <button onclick="openModal('Dr. Emily Roberts')" class="text-blue-600 text-sm font-semibold hover:text-blue-800">Book Visit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="py-20 bg-blue-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-teal-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="text-blue-300 font-semibold tracking-wider uppercase text-sm">Availability</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Doctor's Schedule</h2>
+                <p class="text-blue-200 mt-4 max-w-2xl mx-auto">Check our doctors' weekly availability. Walk-ins are welcome for emergency cases, but we recommend booking in advance.</p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-1 overflow-hidden">
+                <div class="overflow-x-auto schedule-scroll">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-blue-400/30 text-blue-100">
+                                <th class="p-6 font-semibold min-w-[200px]">Doctor / Specialist</th>
+                                <th class="p-6 font-semibold min-w-[100px] text-center">Mon</th>
+                                <th class="p-6 font-semibold min-w-[100px] text-center">Tue</th>
+                                <th class="p-6 font-semibold min-w-[100px] text-center">Wed</th>
+                                <th class="p-6 font-semibold min-w-[100px] text-center">Thu</th>
+                                <th class="p-6 font-semibold min-w-[100px] text-center">Fri</th>
+                                <th class="p-6 font-semibold min-w-[100px] text-center text-orange-300">Sat</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="border-b border-blue-400/20 hover:bg-white/5 transition-colors">
+                                <td class="p-6">
+                                    <div class="font-bold text-white text-lg">Dr. Sarah Wilson</div>
+                                    <div class="text-blue-200">Cardiology</div>
+                                </td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">09:00 - 14:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">09:00 - 17:00</span></td>
+                                <td class="p-4 text-center text-slate-400">-</td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">13:00 - 18:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">09:00 - 14:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-xs">10:00 - 13:00</span></td>
+                            </tr>
+                            <tr class="border-b border-blue-400/20 hover:bg-white/5 transition-colors">
+                                <td class="p-6">
+                                    <div class="font-bold text-white text-lg">Dr. James Chen</div>
+                                    <div class="text-blue-200">General Practice</div>
+                                </td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">08:00 - 16:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">08:00 - 16:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">08:00 - 16:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">08:00 - 16:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">08:00 - 12:00</span></td>
+                                <td class="p-4 text-center text-slate-400">-</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="p-6">
+                                    <div class="font-bold text-white text-lg">Dr. Emily Roberts</div>
+                                    <div class="text-blue-200">Pediatrics</div>
+                                </td>
+                                <td class="p-4 text-center text-slate-400">-</td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">10:00 - 18:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">10:00 - 18:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">10:00 - 18:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs">09:00 - 15:00</span></td>
+                                <td class="p-4 text-center"><span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-xs">09:00 - 12:00</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <p class="text-blue-200 text-sm"><i class="fa-solid fa-circle-info mr-2"></i> Schedules are subject to change. Please call to confirm.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <span class="font-bold text-xl text-white">MediCare</span>
+                    </div>
+                    <p class="mb-6">Providing world-class healthcare with a personal touch. Your health is our priority.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Contact Us</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-blue-500"></i>
+                            <span>123 Medical Center Dr.<br>New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-blue-500"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-blue-500"></i>
+                            <span>contact@medicare.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Clinic Hours</h3>
+                    <ul class="space-y-2">
+                        <li class="flex justify-between">
+                            <span>Monday - Friday</span>
+                            <span class="text-white">8:00 AM - 8:00 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Saturday</span>
+                            <span class="text-white">9:00 AM - 5:00 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sunday</span>
+                            <span class="text-white">Closed</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-12 pt-8 text-center text-sm">
+                <p>&copy; 2024 MediCare Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="bookingModal" class="fixed inset-0 z-[60] hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/75 transition-opacity backdrop-blur-sm" onclick="closeModal()"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
+                <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
+                            <h3 class="text-xl font-bold leading-6 text-slate-900 mb-6" id="modal-title">Book an Appointment</h3>
+                            
+                            <form id="bookingForm" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Select Doctor</label>
+                                    <select id="doctorSelect" class="w-full rounded-lg border-slate-300 border p-2.5 focus:ring-2 focus:ring-blue-500 outline-none">
+                                        <option>Any Available Doctor</option>
+                                        <option>Dr. Sarah Wilson (Cardiology)</option>
+                                        <option>Dr. James Chen (General)</option>
+                                        <option>Dr. Emily Roberts (Pediatrics)</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Date</label>
+                                        <input type="date" id="dateInput" required class="w-full rounded-lg border-slate-300 border p-2.5 focus:ring-2 focus:ring-blue-500 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Time</label>
+                                        <select id="timeSelect" class="w-full rounded-lg border-slate-300 border p-2.5 focus:ring-2 focus:ring-blue-500 outline-none">
+                                            <option>Morning</option>
+                                            <option>Afternoon</option>
+                                            <option>Evening</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Your Name</label>
+                                    <input type="text" id="nameInput" required placeholder="John Doe" class="w-full rounded-lg border-slate-300 border p-2.5 focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+                                    <input type="tel" id="phoneInput" required placeholder="(555) 000-0000" class="w-full rounded-lg border-slate-300 border p-2.5 focus:ring-2 focus:ring-blue-500 outline-none">
+                                </div>
+                                <div class="pt-4 flex gap-3">
+                                    <button type="button" onclick="closeModal()" class="flex-1 bg-slate-100 text-slate-700 px-4 py-2.5 rounded-lg font-medium hover:bg-slate-200 transition-colors">Cancel</button>
+                                    <button type="submit" id="submitBtn" class="flex-1 bg-orange-500 text-white px-4 py-2.5 rounded-lg font-medium hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/30">
+                                        <i class="fa-solid fa-fire mr-2"></i>Book
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(doctorName) {
+            const modal = document.getElementById('bookingModal');
+            const select = document.getElementById('doctorSelect');
+            
+            if (doctorName) {
+                for(let i=0; i < select.options.length; i++) {
+                    if(select.options[i].text.includes(doctorName.split(' ')[1])) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md', 'bg-white/95', 'backdrop-blur-sm');
+            } else {
+                navbar.classList.remove('shadow-md', 'bg-white/95', 'backdrop-blur-sm');
+            }
+        });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // --- PASTE YOUR KEYS BELOW ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCOLN6gn5k1mUc3HEpQqcocIRvaPKa-sic",
+            authDomain: "medical-f3233.firebaseapp.com",
+            projectId: "medical-f3233",
+            storageBucket: "medical-f3233.firebasestorage.app",
+            messagingSenderId: "690654071098",
+            appId: "1:690654071098:web:301fe1afe2cb1961e56803"
+        };
+        // -----------------------------
+
+        let db;
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            console.log("Firebase initialized");
+        } catch (e) {
+            console.error("Firebase Init Error:", e);
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!db) {
+                alert("Database not connected. Did you paste your API Keys in the code?");
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Saving...';
+            btn.disabled = true;
+
+            const doctor = document.getElementById('doctorSelect').value;
+            const date = document.getElementById('dateInput').value;
+            const time = document.getElementById('timeSelect').value;
+            const name = document.getElementById('nameInput').value;
+            const phone = document.getElementById('phoneInput').value;
+
+            // Updated Reference Number Logic (Format: #MED-8690)
+            const refNumber = '#MED-' + Math.floor(1000 + Math.random() * 9000);
+
+            try {
+                const docRef = await addDoc(collection(db, "appointments"), {
+                    doctor: doctor,
+                    date: date,
+                    time: time,
+                    patient_name: name,
+                    phone: phone,
+                    ref_id: refNumber, 
+                    created_at: serverTimestamp()
+                });
+
+                console.log("Document written with ID: ", docRef.id);
+                alert(`Appointment Booked Successfully!\nYour Reference Number is: ${refNumber}`);
+                e.target.reset();
+                window.closeModal();
+
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                alert("Error: " + error.message);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
